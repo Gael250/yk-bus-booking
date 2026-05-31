@@ -12,8 +12,7 @@ function Bookings() {
   useEffect(() => { fetchBookings(); fetchSchedules() }, [])
 
   const fetchBookings = async () => {
-    const response = await axios.get('http://localhost:5000/bookings',
-      { withCredentials: true })
+    const response = await axios.get('http://localhost:5000/bookings')
     setBookings(response.data)
   }
 
@@ -28,8 +27,16 @@ function Bookings() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await axios.post('http://localhost:5000/bookings', formData,
-      { withCredentials: true })
+    const user = JSON.parse(localStorage.getItem('user'))
+
+    console.log('user from localStorage:', user)
+    console.log('formData:', formData)
+    console.log('sending:', { ...formData, User_id: user.user_id })
+
+    await axios.post('http://localhost:5000/bookings', {
+      ...formData,
+      User_id: user.user_id
+    })
     alert('Booking created!')
     setFormData({
       Schedule_id: '', PassengerName: '', PassengerGender: '',
@@ -40,8 +47,7 @@ function Bookings() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure?')) return
-    await axios.delete(`http://localhost:5000/bookings/${id}`,
-      { withCredentials: true })
+    await axios.delete(`http://localhost:5000/bookings/${id}`)
     alert('Booking cancelled!')
     fetchBookings()
   }
@@ -50,7 +56,6 @@ function Bookings() {
     <div className='p-8'>
       <h1 className='text-2xl font-bold text-blue-600 mb-6'>🎫 Bookings</h1>
 
-      {/* Form */}
       <form onSubmit={handleSubmit}
         className='bg-white p-6 rounded shadow mb-6 grid grid-cols-2 gap-4'>
         <select name='Schedule_id' value={formData.Schedule_id}
@@ -86,7 +91,6 @@ function Bookings() {
         </button>
       </form>
 
-      {/* Table */}
       <div className='bg-white rounded shadow overflow-x-auto'>
         <table className='w-full text-left'>
           <thead className='bg-blue-600 text-white'>
@@ -121,8 +125,6 @@ function Bookings() {
                 </td>
               </tr>
             ))}
-
-            {/* show message if no bookings */}
             {bookings.length === 0 && (
               <tr>
                 <td colSpan='9' className='p-4 text-center text-gray-400'>
@@ -130,7 +132,6 @@ function Bookings() {
                 </td>
               </tr>
             )}
-
           </tbody>
         </table>
       </div>

@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-// Navigate → redirects user to another page automatically
-
+import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
@@ -11,22 +10,23 @@ import Bookings from './pages/Bookings.jsx'
 import Reports from './pages/Reports.jsx'
 
 function App() {
+  const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')))
+  // reads localStorage on first load
+  // if user exists → logged in
+  // if null → logged out
+
   return (
     <BrowserRouter>
-      <Navbar />
+      <Navbar user={user} setUser={setUser} />
       <Routes>
-
         <Route path='/' element={<Navigate to='/login' />} />
-        {/* when user visits / redirect them to /login automatically */}
-
-        <Route path='/login'     element={<Login />} />
-        <Route path='/register'  element={<Register />} />
-        <Route path='/dashboard' element={<Dashboard />} />
-        <Route path='/buses'     element={<Buses />} />
+        <Route path='/login' element={<Login setUser={setUser} />} />
+        <Route path='/register' element={<Register />} />
+        <Route path='/dashboard' element={<Dashboard setUser={setUser} />} />
+        <Route path='/buses' element={<Buses />} />
         <Route path='/schedules' element={<Schedules />} />
-        <Route path='/bookings'  element={<Bookings />} />
-        <Route path='/reports'   element={<Reports />} />
-
+        <Route path='/bookings' element={<Bookings />} />
+        <Route path='/reports' element={<Reports />} />
       </Routes>
     </BrowserRouter>
   )

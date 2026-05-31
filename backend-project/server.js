@@ -26,7 +26,9 @@ app.use(session({
     saveUninitialized: false,
     cookie:{
         secure: false,
-        maxAge: 1000 * 60 * 60
+        maxAge: 1000 * 60 * 60,
+        sameSite: 'lax',
+        httpOnly: false
     }
 }));
 
